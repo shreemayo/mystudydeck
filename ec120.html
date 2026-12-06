@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="EC120 final exam deck on Study Deck: every chapter from 1 to 20 explained, 760+ exam-style multiple-choice questions, number drills, 80-question mock finals and a printable study sheet.">
+<meta name="description" content="EC120 final exam deck on Study Deck: every chapter from 1 to 20 explained, 770+ exam-style multiple-choice questions, number drills, 80-question mock finals and a printable study sheet.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2064%2064%27%3E%3Crect%20width=%2764%27%20height=%2764%27%20rx=%2714%27%20fill=%27%234f2683%27/%3E%3Cpath%20d=%27M14%2016%20L50%2048%27%20stroke=%27%23e3b84a%27%20stroke-width=%275%27%20stroke-linecap=%27round%27/%3E%3Cpath%20d=%27M14%2048%20L50%2016%27%20stroke=%27%23ffffff%27%20stroke-width=%275%27%20stroke-linecap=%27round%27/%3E%3C/svg%3E">
 <script>document.documentElement.classList.add("gate")</script>
 <style>html,body{margin:0}</style>
@@ -267,6 +267,15 @@ details.more summary{cursor:pointer;font-weight:600}
 @media (min-width:1100px){html.sp-open .wrap{margin-right:430px;margin-left:auto}}
 @media print{#sheetPanel{display:none!important}.ssc,.ssrm,.ssreset{display:none!important}.ss.read{column-count:2;font-size:11px}}
 .ss .bb:empty:before{content:"Type here";color:#999}
+/* two-sided sheet */
+.sslab{font:600 12px/1.2 var(--sans,system-ui);color:var(--muted);margin:14px 0 6px;letter-spacing:.02em;text-transform:uppercase}
+.ss.side2{margin-top:4px}
+.ss .gpk{display:grid;grid-template-columns:1fr 1fr;gap:3px 6px}
+.ss .gpk svg{width:100%;height:auto;display:block}
+.ss .gpk small{display:block;font-size:8.5px;line-height:1.15;color:#444;margin-top:-2px}
+.ss .ext h4{background:#efe6fb}
+@media print{.sslab{display:none}.ss.side2{break-before:page;page-break-before:always;margin-top:0}.ss .gpk small{font-size:8px}}
+.ss-probe.pd h4{font-size:11px}.ss-probe.pd table{font-size:9.5px}.ss-probe.pd.read{font-size:11px}
 
 </style>
 </head>
@@ -276,7 +285,7 @@ details.more summary{cursor:pointer;font-weight:600}
     <div class="top-l">
       <span class="eyebrow"><span id="examLine">EC120 · Final Thu Dec 17 · 8:30 to 10:30 am</span><span class="cd" id="countdown"></span></span>
       <h1>EC120 Final Deck</h1>
-      <p class="sub">Intro Microeconomics at Laurier. Every chapter on the final (1 to 20), built from Dr. Karim's lecture slides, the course outline, the final exam instructions and the last two midterms.</p>
+      <p class="sub">Intro Microeconomics at Laurier. Every chapter on the final (1 to 20), built from Dr. Karim's lecture slides and in-class iClicker questions, the textbook, the last two midterms, the MyLS practice quizzes, Achieve and LearningCurve.</p>
     </div>
     <div class="tools"><div class="acct" id="acctSlot"></div><button class="btn" id="themeBtn" type="button">Theme: Auto</button></div>
   </header>
@@ -306,7 +315,7 @@ details.more summary{cursor:pointer;font-weight:600}
 <script src="/courses.js"></script>
 <script type="text/plain" id="appCode">
 const R=String.raw;
-const UNITS=[];const BANK=[];const B=o=>BANK.push(o);const CARDS=[];const C=(t,f,b)=>CARDS.push({t,f,b});const DRILLS=[];const D=o=>DRILLS.push(o);const FIGS={};const SHEET=[];const SHEETX=[];
+const UNITS=[];const BANK=[];const B=o=>BANK.push(o);const CARDS=[];const C=(t,f,b)=>CARDS.push({t,f,b});const DRILLS=[];const D=o=>DRILLS.push(o);const FIGS={};const SHEET=[];const SHEETX=[];const SHEETP=[];
 /* ---- u01.js ---- */
 /* ===== Ch 1: The four core principles (Lecture 1) ===== */
 UNITS.push({id:'c1',n:1,part:1,mid:1,short:'Core principles',title:'The four core principles of economics',lec:'Lecture 1',time:'20 min',
@@ -2038,6 +2047,15 @@ C('c18','Strategic plan','A complete set of instructions saying how you’ll res
 C('c18','Someone else’s shoes technique','Imagine the rival’s goals and constraints to forecast their best response (step two of the strategic-decision recipe).');
 C('c20','Index fund','A fund that holds a predefined broad portfolio (e.g. a stock market index): cheap, wide diversification.');
 
+// Gaps found by checking the LearningCurve item pools against the deck (original wording).
+var LCS='LearningCurve topic check';
+B({t:'c15',src:LCS,q:R`According to the Rational Rule for Entry, a business should enter a market if it expects:`,o:['a positive economic profit, which happens when the price exceeds its average cost.','a positive accounting profit, even if economic profit is negative.','the price to equal its marginal cost.','to have more customers than its rivals.'],a:0,s:R`<p>Rational Rule for Entry: enter if P &gt; AC (positive economic profit). Rational Rule for Exit: exit if P &lt; AC. Both are applications of the cost-benefit principle.</p>`});
+B({t:'c15',src:LCS,q:R`The Rational Rule for Entry and the Rational Rule for Exit together imply that, in a market with free entry and exit, firms keep entering or leaving until:`,o:['the price equals average cost, so economic profit is zero.','the price equals the highest point on the demand curve.','one firm is left.','accounting profit is zero.'],a:0,s:R`<p>Entry pushes price down while P &gt; AC; exit pushes it up while P &lt; AC. Movement stops at P = AC.</p>`});
+B({t:'c18',src:LCS,q:R`The textbook's four-step recipe for strategic decisions is: (1) consider all possible outcomes; (2) think through each "what if" separately to find your best response; (3) put yourself in the other player's shoes; and (4):`,o:['play your best response, given what you expect the other player to do.','always cooperate.','move first.','choose the outcome with the highest total payoff.'],a:0,s:R`<p>The recipe leads to a Nash equilibrium: each player chooses their best response to what they forecast the others will do. A payoff table lists the outcomes in step one.</p>`});
+B({t:'c20',src:LCS,q:R`Psychologists describe "thinking fast", which relies on snap judgments and gut feelings, as System _____, and slow, deliberate reasoning as System _____.`,o:['1; 2','2; 1','A; B','fast; slow'],a:0,s:R`<p>System 1 is quick and intuitive but prone to biases such as availability and overconfidence. System 2 is slow and effortful, which is why slowing down and checking the numbers helps.</p>`});
+B({t:'c18',src:LCS,q:R`A company choosing which software to adopt wants the same system its suppliers and customers use, whatever that is. This is a _____ game, because its best response is to choose a system that is _____ the one others use.`,o:['coordination; compatible with','prisoner’s dilemma; different from','anti-coordination; different from','zero-sum; cheaper than'],a:0,s:R`<p>Technology standards are classic coordination games with multiple equilibria; the challenge is getting everyone onto the same one.</p>`});
+B({t:'c9',src:LCS,q:R`Canadian workers and workers in another country may compete for jobs even though they never meet. The BEST explanation is that:`,o:['their labour is embodied in the goods traded between the countries.','workers move freely between all countries.','trade agreements require equal wages.','imports and exports are always the same goods.'],a:0,s:R`<p>When Canada imports shirts, it is effectively importing the labour used to make them, so trade puts workers in different countries in indirect competition.</p>`});
+
 /* ---- bank_t_hard.js ---- */
 // Harder, multi-step questions at the level of the hardest midterm items, for chapters that had few calculations.
 var HD='Exam-level multi-step';
@@ -2293,6 +2311,46 @@ SHEETX.push({t:'c17',html:R`<p><b>Ex:</b> Ford 6M + Toyota 3.5M = 9.5M vs Ford-s
 SHEETX.push({t:'c18',html:R`<p><b>Ex:</b> (10,10),(4,14)/(14,4),(6,6) → aggressive dominant → NE (6,6). Disney first: Calgary → U Edm (12,8) vs Edm → U Cal (10,9) → Calgary. Coffee: whoever moves first gets North.</p>`});
 SHEETX.push({t:'c19',html:R`<p><b>Ex:</b> 30% low: .3×200 + .7×1,000 = 760 → $900 owners leave → 50% low → 600. Flood p .05–.40, $20k: avg .19 → 3,800; only D, E buy → .325 → 6,500 → only E → 8,000.</p>`});
 SHEETX.push({t:'c20',html:R`<p><b>Ex:</b> .25×2,000 + .25×1,000 + .5×(−1,500) = 0 → fair bet. EU .4×80 + .6×150 = 122 → sure $55k. 10% × $5,000 = $500 premium → fair. Forecast (.20 − .05) × 30 × $20 = $90.</p>`});
+
+/* Ready-made extras for the two-sided exam sheet. side: 1 or 2, pos: 'top' or 'end' of that side */
+SHEETP.push({k:'formulas',side:1,pos:'top',h:'Formula box (no formulas are given on the exam)',html:R`<p><b>Elasticity</b> E = %ΔQ ÷ %ΔP; midpoint %Δ = Δ ÷ avg. |E| &gt; 1 elastic: P↑ → TR↓. Income E: &lt;0 inferior, 0–1 necessity, &gt;1 luxury. Cross E: + subs, − comps (Q of the good that changes on top). Rearranged: %ΔP = %ΔQ ÷ |E|.</p>
+<p><b>Surplus</b> CS = ½·Q·(P<sub>max</sub> − P). PS = ½·Q·(P − P<sub>min</sub>). DWL = ½ · ΔQ · wedge. Total = WTP − cost.</p>
+<p><b>Tax</b> find P<sub>b</sub>, P<sub>s</sub> = P<sub>b</sub> − t with Qd(P<sub>b</sub>) = Qs(P<sub>s</sub>). Buyers bear P<sub>b</sub> − P₀, sellers P₀ − P<sub>s</sub>. Revenue = t × Q<sub>new</sub>. Less elastic side pays more.</p>
+<p><b>Trade</b> imports = Qd − Qs at P<sub>w</sub>. Tariff revenue = t × new imports; 2 DWL triangles. Quota: same price, rent to licence holders.</p>
+<p><b>Externality</b> MSC = MPC + MEC; MSB = MPB + MEB; optimum MSB = MSC; Pigou tax = MEC, subsidy = MEB.</p>
+<p><b>Comparative adv.</b> OC of X = Y given up ÷ X gained (output data) or time X ÷ time Y (time data). Lowest OC specializes.</p>
+<p><b>Labour</b> MPL = ΔQ; MRPL = MPL × P; hire while MRPL ≥ W.</p>
+<p><b>Market power</b> MR = ΔTR = output effect (P) − discount effect (cut × old Q). Q where MR = MC, P from demand. π = (P − AC)·Q.</p>
+<p><b>Profit</b> Acct π = TR − explicit. Econ π = acct π − implicit (forgone salary, rent, interest). Enter if P &gt; AC; exit if P &lt; AC.</p>
+<p><b>Inequality</b> METR = (Δtax + lost benefits) ÷ Δearnings. Quintile avg = share × average × 5. Avg tax = tax ÷ income.</p>
+<p><b>Risk</b> EV = Σ p·x. Fair premium = p × loss. EU = Σ p·U(x). Both happen (indep.) = p₁·p₂. All n succeed = pⁿ.</p>`});
+SHEETP.push({k:'graphs',side:1,pos:'end',h:'Graph pack',html:R`<div class="gpk"><div><div data-fig="tax"></div><small>Tax: wedge, revenue rectangles, DWL</small></div><div><div data-fig="ceiling"></div><small>Ceiling below eq: Qs traded, shortage</small></div><div><div data-fig="floor"></div><small>Floor above eq: Qd traded, surplus</small></div><div><div data-fig="extneg"></div><small>Neg. externality: MSC above S</small></div><div><div data-fig="tariff"></div><small>Tariff: revenue + 2 DWL</small></div><div><div data-fig="monopoly"></div><small>MR = MC, price from D</small></div></div>`});
+SHEETP.push({k:'traps',side:2,pos:'end',h:'Multiple-choice traps',html:R`<ul>
+<li>Own price → <b>quantity</b> demanded/supplied (move along). Anything else → shift.</li>
+<li>Both curves shift → one of P or Q is ambiguous. Draw both cases.</li>
+<li>Inelastic: P↑ → TR↑. Elastic: P↑ → TR↓. Unit: TR same.</li>
+<li>Who writes the tax cheque doesn’t matter; elasticities decide.</li>
+<li>Ceiling binds <i>below</i> eq, floor <i>above</i>. Quantity traded = short side.</li>
+<li>Opportunity cost includes forgone wages/time; sunk costs never count.</li>
+<li>Absolute ≠ comparative. Fastest isn’t who should do it.</li>
+<li>Price-taker: MR = P. Market power: MR &lt; P. Max where MR = MC, not P = MC.</li>
+<li>Zero economic profit = normal return; accounting profit still &gt; 0.</li>
+<li>Raise → work less means income effect &gt; substitution effect.</li>
+<li>Public: nonrival + nonexcludable. Club: excl. + nonrival. Commons: rival + nonexcl.</li>
+<li>Adverse selection: hidden <i>type</i>, before the deal. Moral hazard: hidden <i>action</i>, after.</li>
+<li>Risk-averse rejects fair bets, may buy unfair insurance against big losses.</li>
+<li>Nash: tick each best response; cells with two ticks. Dominant = best whatever the other does.</li>
+<li>Monopsony + moderate min. wage → wage ↑ <i>and</i> jobs ↑.</li>
+<li>"EXCEPT/NOT" questions: cross out the three true ones first.</li></ul>`});
+SHEETP.push({k:'rules',side:2,pos:'top',h:'Every Rational Rule',html:R`<ul>
+<li><b>Rational Rule</b>: do one more if MB ≥ MC.</li>
+<li><b>Buyers</b>: buy while MB ≥ P. <b>Sellers (competitive)</b>: sell while P ≥ MC.</li>
+<li><b>Sellers with market power</b>: sell while MR ≥ MC; price from the demand curve.</li>
+<li><b>Employers</b>: hire while MRPL ≥ W. <b>Workers</b>: work an hour if W ≥ value of leisure.</li>
+<li><b>Society</b>: produce while MSB ≥ MSC.</li>
+<li><b>Entry</b>: enter if P &gt; AC (econ π &gt; 0). <b>Exit</b>: exit if P &lt; AC.</li>
+<li><b>Strategy</b>: all outcomes → each “what if” → their shoes → play your best response.</li></ul>`});
+SHEETP.push({k:'graphs2',side:2,pos:'end',h:'Graph pack 2',html:R`<div class="gpk"><div><div data-fig="minwage"></div><small>Min. wage (competitive): jobs ↓</small></div><div><div data-fig="lrmc"></div><small>Long run: P = AC, π = 0</small></div><div><div data-fig="utility"></div><small>Concave U → risk-averse</small></div><div><div data-fig="extpos"></div><small>Pos. externality: MSB above D</small></div></div>`});
 
 /* ================= EC120 final deck engine ================= */
 const SDC=(window.SD_COURSES||[]).find(c=>c.id==='ec120');
@@ -2701,52 +2759,81 @@ function renderCards(){
 const SHK=s=>s.t;                       // a chapter block's key
 const sheetState=()=>{const s=S.sheet=S.sheet||{};s.off=s.off||{};s.ed=s.ed||{};s.custom=s.custom||[];s.adds=s.adds||[];s.order=s.order||[];s.layout=s.layout||'dense';return s;};
 const cleanHTML=h=>String(h).replace(/<\s*(script|style|iframe|object|embed)[\s\S]*?<\/\s*\1\s*>/gi,'').replace(/\son\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi,'').replace(/javascript:/gi,'');
+const SNUM=t=>+String(t).slice(1);
 function sheetBlocks(){
-  const s=sheetState();const base=SHEET.map(b=>({key:SHK(b),t:b.t,h:'Ch '+UNIT(b.t).n+' · '+b.h,html:s.ed[SHK(b)]!=null?s.ed[SHK(b)]:b.html,orig:b.html,x:(SHEETX.find(x=>x.t===b.t)||{}).html}));
-  const cus=s.custom.map(c=>({key:'x'+c.id,t:null,h:c.h,html:c.html,custom:1}));
-  let all=[...base,...cus];
+  const s=sheetState();const xt=s.xtra||{};
+  const chap=b=>({key:SHK(b),t:b.t,side:SNUM(b.t)<=10?1:2,h:'Ch '+UNIT(b.t).n+' · '+b.h,html:s.ed[SHK(b)]!=null?s.ed[SHK(b)]:b.html,orig:b.html,x:(SHEETX.find(x=>x.t===b.t)||{}).html});
+  const ext=k=>{const e=SHEETP.find(x=>x.k===k);return e&&xt[k]?[{key:'p:'+k,t:null,side:e.side,h:e.h,html:s.ed['p:'+k]!=null?s.ed['p:'+k]:e.html,extra:1}]:[];};
+  const c1=SHEET.filter(b=>SNUM(b.t)<=10).map(chap),c2=SHEET.filter(b=>SNUM(b.t)>10).map(chap);
+  const cus=s.custom.map(c=>({key:'x'+c.id,t:null,side:2,h:c.h,html:c.html,custom:1}));
+  let all=[...ext('formulas'),...c1,...ext('graphs'),...ext('rules'),...c2,...cus,...ext('traps'),...ext('graphs2')];
   if(s.order.length){const pos=k=>{const i=s.order.indexOf(k);return i<0?1e6+all.findIndex(b=>b.key===k):i;};all.sort((a,b)=>pos(a.key)-pos(b.key));}
   return all;
 }
-function sheetBody(forPanel){
-  const s=sheetState();const bl=sheetBlocks().filter(b=>!(b.t&&s.off[b.t]));
+const figsIn=h=>String(h).replace(/<div data-fig="(\w+)"(?: data-cap="([^"]*)")?><\/div>/g,(m,f)=>{const F=FIGS[f];if(!F)return '';return drawFig(Object.assign({},F,{cap:''}));});
+function sheetBody(forPanel,side){
+  const s=sheetState();let bl=sheetBlocks().filter(b=>!(b.t&&s.off[b.t]));
+  if(side)bl=bl.filter(b=>b.side===side);
   const withX=b=>b.t&&s.ex&&s.ex[b.t]&&b.x?'<div class="ssx">'+b.x+'</div>':'';
-  let h=bl.map(b=>`<div class="blk" data-k="${b.key}"><h4>${esc(b.h)}${forPanel?'':`<span class="ssc"><button data-up="${b.key}" title="Move up" aria-label="Move up">↑</button><button data-dn="${b.key}" title="Move down" aria-label="Move down">↓</button><button data-ed="${b.key}" title="Edit" aria-label="Edit">✎</button>${b.custom?`<button data-del="${b.key}" title="Delete" aria-label="Delete">✕</button>`:`<button data-hide="${b.t}" title="Hide this chapter" aria-label="Hide">✕</button>`}</span>`}</h4><div class="bb">${b.html}</div>${withX(b)}</div>`).join('');
-  if(s.adds.length)h+=`<div class="blk" data-k="adds"><h4>Added while practising</h4><ul class="ssadds">${s.adds.map((a,i)=>`<li>${a.t?'<b>Ch '+UNIT(a.t).n+':</b> ':''}${esc(a.txt)}${forPanel?'':` <button class="ssrm" data-rm="${i}" aria-label="Remove">✕</button>`}</li>`).join('')}</ul></div>`;
-  if(s.my)h+=`<div class="blk" data-k="my"><h4>My notes</h4><p>${esc(s.my).replace(/\n/g,'<br>')}</p></div>`;
+  const ctl=b=>forPanel?'':`<span class="ssc"><button data-up="${b.key}" title="Move up" aria-label="Move up">↑</button><button data-dn="${b.key}" title="Move down" aria-label="Move down">↓</button><button data-ed="${b.key}" title="Edit" aria-label="Edit">✎</button>${b.custom?`<button data-del="${b.key}" title="Delete" aria-label="Delete">✕</button>`:b.extra?`<button data-xoff="${b.key.slice(2)}" title="Remove" aria-label="Remove">✕</button>`:`<button data-hide="${b.t}" title="Hide this chapter" aria-label="Hide">✕</button>`}</span>`;
+  let h=bl.map(b=>`<div class="blk${b.extra?' ext':''}" data-k="${b.key}"><h4>${esc(b.h)}${ctl(b)}</h4><div class="bb">${figsIn(b.html)}</div>${withX(b)}</div>`).join('');
+  if(!side||side===2){
+    if(s.adds.length)h+=`<div class="blk" data-k="adds"><h4>Added while practising</h4><ul class="ssadds">${s.adds.map((a,i)=>`<li>${a.t?'<b>Ch '+UNIT(a.t).n+':</b> ':''}${esc(a.txt)}${forPanel?'':` <button class="ssrm" data-rm="${i}" aria-label="Remove">✕</button>`}</li>`).join('')}</ul></div>`;
+    if(s.my)h+=`<div class="blk" data-k="my"><h4>My notes</h4><p>${esc(s.my).replace(/\n/g,'<br>')}</p></div>`;
+  }
   return h;
 }
-// rough fill estimate: blocks laid out in one column at the printed column width, compared with 3 columns × 2 pages
-function sheetFill(){
-  const s=sheetState();const probe=document.createElement('div');probe.className='ss ss-probe '+(s.layout==='read'?'read':'');probe.innerHTML=sheetBody(true);
-  const colW=s.layout==='read'?373:245;probe.style.cssText='position:absolute;left:-9999px;top:0;column-count:1;width:'+colW+'px;font-size:'+(s.layout==='read'?'11px':'10px');document.body.appendChild(probe);
-  const hgt=probe.scrollHeight;probe.remove();const cap=(s.layout==='read'?2:3)*2*990;return Math.round(100*hgt/cap);
+function sheetHTML(){
+  const s=sheetState();const cls='ss '+(s.layout==='read'?'read':'');
+  if(!s.split)return `<div class="${cls}">${sheetBody(false)}</div>`;
+  return `<div class="sslab">Side 1 · Chapters 1–10</div><div class="${cls} side1">${sheetBody(false,1)}</div><div class="sslab">Side 2 · Chapters 11–20</div><div class="${cls} side2">${sheetBody(false,2)}</div>`;
 }
+// fill estimate: lay the blocks out in one column at the printed column width and compare with the columns available.
+// With the side split, each side is measured against one page; otherwise everything against two pages.
+function sheetFill(side){
+  // lay the blocks out exactly as printed (Letter, 0.3in margins: 758 × 998 px per page) and see where the last line lands
+  const s=sheetState();const rd=s.layout==='read';const n=rd?2:3,gap=12,W=758,H=998;const colW=(W-gap*(n-1))/n;
+  const probe=document.createElement('div');probe.className='ss ss-probe pd '+(rd?'read':'');
+  probe.innerHTML=sheetBody(true,side)+'<div class="ss-end" style="height:1px"></div>';mountFigs(probe);
+  probe.style.cssText=`position:absolute;left:-99999px;top:0;width:${W}px;height:${H}px;column-count:${n};column-gap:${gap}px;column-fill:auto;font-size:${rd?11:10}px;overflow:visible`;
+  document.body.appendChild(probe);const e=probe.querySelector('.ss-end');const pr=probe.getBoundingClientRect(),er=e.getBoundingClientRect();
+  const col=Math.round((er.left-pr.left)/(colW+gap));const frac=(col+Math.min(1,(er.top-pr.top)/H))/n;probe.remove();
+  return Math.round(100*frac/(side?1:2));
+}
+const fillNow=()=>{const s=sheetState();return s.split?[sheetFill(1),sheetFill(2)]:[sheetFill()];};
 function addToSheet(t,txt){const s=sheetState();txt=String(txt).trim();if(!txt)return false;if(s.adds.some(a=>a.txt===txt))return false;s.adds.push({t,txt:txt.slice(0,300)});save();return true;}
+// drop worked examples (from the listed order) until every side fits
+function fitSheet(dropOrder){const s=sheetState();let f=fillNow();let i=0;while(f.some(x=>x>100)&&i<dropOrder.length){const t=dropOrder[i++];if(!s.ex[t])continue;const side=SNUM(t)<=10?0:1;if(s.split&&f[side]<=100)continue;delete s.ex[t];f=fillNow();}return f;}
+function presetSheet(){
+  const s=sheetState();s.off={};s.order=[];s.ex={};UNITS.forEach(u=>s.ex[u.id]=1);s.xtra={formulas:1,graphs:1,traps:1,rules:1,graphs2:1};s.split=1;s.layout='dense';s.made=Date.now();s.kind='preset';
+  // keep examples for the calculation-heavy chapters longest
+  const keep=['c5','c6','c1','c7','c8','c14','c20','c9','c11','c15','c13','c16','c19','c4','c2','c3','c10','c12','c18','c17'];
+  fitSheet(keep.slice().reverse());save();
+}
 function autoSheet(){
-  const s=sheetState();const R=readiness();s.off={};s.ex={};s.order=[];
-  // weakest and untried chapters first, with their worked examples; strong chapters keep the short block
+  const s=sheetState();const R=readiness();s.off={};s.ex={};s.order=[];s.xtra={formulas:1,graphs:1,traps:1};s.split=1;s.layout=s.layout||'dense';s.kind='auto';
   const per=R.per.map(x=>({t:x.u.id,acc:x.acc,tried:x.tried}));
   per.forEach(x=>{if(x.acc==null||x.acc<0.75||x.tried<4)s.ex[x.t]=1;});
   const weak=per.filter(x=>s.ex[x.t]).sort((a,b)=>(a.acc==null?-1:a.acc)-(b.acc==null?-1:b.acc)).map(x=>x.t);
-  const rest=per.filter(x=>!s.ex[x.t]).map(x=>x.t);
-  s.order=[...UNITS.map(u=>u.id)];s.made=Date.now();
-  // trim examples if it overflows two sides
-  let f=sheetFill();const drop=[...rest.reverse(),...weak.slice().reverse()];
-  while(f>100&&Object.keys(s.ex).length){const t=Object.keys(s.ex).sort((a,b)=>weak.indexOf(b)-weak.indexOf(a))[0];delete s.ex[t];f=sheetFill();}
+  s.made=Date.now();
+  let f=fitSheet(weak.slice().reverse());
+  if(f.some(x=>x>100)){delete s.xtra.graphs;f=fillNow();}
   save();return {weak,f};
 }
 let sheetEdit=false;
 function renderSheet(){
-  const pane=$('#pane-sheet');const s=sheetState();const fill=sheetFill();const nEx=Object.keys(s.ex||{}).length;
+  const pane=$('#pane-sheet');const s=sheetState();if(s.xtra===undefined)presetSheet();const fl=fillNow();const fill=Math.max(...fl);const nEx=Object.keys(s.ex||{}).length;const xt=s.xtra||{};
   pane.innerHTML=`<div class="card"><h2 style="margin-top:0">Your cheat sheet</h2><p class="lede">You're allowed one 8.5 × 11 sheet, both sides, typed or handwritten, and printed graphs are fine (confirmed by the instructor on the course forum). No formulas are given on the exam, so they all have to be here. On an all multiple-choice exam it's worth real marks: formulas, shifter lists and traps you can check in seconds.</p>
    <div class="grid2" style="margin-top:6px">
-    <div class="tile" style="cursor:default"><b>Make it for me</b><span class="small">Builds a sheet from your progress: every chapter's formulas and rules, plus worked examples for the chapters you're weakest on (or haven't tried yet).</span><div class="row-btns"><button class="btn primary" id="ssauto">${s.made?'Rebuild from my progress':'Make my sheet'}</button></div></div>
+    <div class="tile" style="cursor:default"><b>Ready-made exam sheet</b><span class="small">Both sides filled and ready to print: Side 1 has the formula box, Chapters 1–10 with worked examples and a graph pack; Side 2 has every Rational Rule, Chapters 11–20, a list of multiple-choice traps and a second graph pack.</span><div class="row-btns"><button class="btn primary" id="sspre">${s.kind==='preset'?'Reset to the ready-made sheet':'Use the ready-made sheet'}</button></div></div>
+    <div class="tile" style="cursor:default"><b>Make it for me</b><span class="small">Tailored to your progress: every chapter's rules, plus worked examples only for the chapters you're weakest on (or haven't tried yet), leaving room for your own notes.</span><div class="row-btns"><button class="btn" id="ssauto">${s.kind==='auto'?'Rebuild from my progress':'Make my sheet'}</button></div></div>
     <div class="tile" style="cursor:default"><b>Build your own</b><span class="small">Edit any block, reorder, hide chapters, add your own blocks, and add rules straight from questions you miss (the <b>+ Add to my sheet</b> button under every explanation).</span><div class="row-btns"><button class="btn" id="ssedit" aria-pressed="${sheetEdit}">${sheetEdit?'Done editing':'Edit the sheet'}</button><button class="btn" id="ssnew">+ New block</button></div></div>
    </div>
    <div class="row-btns" style="margin-top:12px;justify-content:space-between"><div class="row-btns"><span class="small">Layout:</span><button class="btn" data-lay="dense" aria-pressed="${s.layout==='dense'}">Dense (3 columns)</button><button class="btn" data-lay="read" aria-pressed="${s.layout==='read'}">Easier to read (2 columns)</button></div><button class="btn primary" id="ssprint">Print or save as PDF</button></div>
-   <div style="margin-top:10px"><div class="row-btns" style="justify-content:space-between"><span class="small"><b>About ${fill}% of your two sides</b> ${fill>100?'· too long: hide a chapter, switch to Dense, or trim a block':fill>90?'· nearly full':'· room to add your own notes'}${nEx?' · worked examples on for '+nEx+' chapter'+(nEx>1?'s':''):''}</span></div><div class="meter ${fill>100?'b':fill>85?'w':'g'}"><i style="width:${Math.min(100,fill)}%"></i></div></div>
-   <p class="small" style="margin-bottom:4px">Chapters on the sheet (tap to hide or show):</p>
+   <div style="margin-top:10px"><div class="row-btns" style="justify-content:space-between"><span class="small"><b>${s.split?'Side 1 about '+fl[0]+'% full · Side 2 about '+fl[1]+'% full':'About '+fill+'% of your two sides'}</b> ${fill>100?'· too long: hide a chapter, turn off worked examples, switch to Dense, or trim a block':fill>90?'· nearly full':'· room to add your own notes'}${nEx?' · worked examples on for '+nEx+' chapter'+(nEx>1?'s':''):''}</span></div><div class="meter ${fill>100?'b':fill>85?'w':'g'}"><i style="width:${Math.min(100,fill)}%"></i></div></div>
+   <p class="small" style="margin-bottom:4px">Extras:</p>
+   <div class="ss-pick"><button class="chip" data-xt="formulas" aria-pressed="${!!xt.formulas}">Formula box</button><button class="chip" data-xt="graphs" aria-pressed="${!!xt.graphs}">Graph pack</button><button class="chip" data-xt="traps" aria-pressed="${!!xt.traps}">MC traps</button><button class="chip" data-xt="rules" aria-pressed="${!!xt.rules}">Every Rational Rule</button><button class="chip" data-xt="graphs2" aria-pressed="${!!xt.graphs2}">Graph pack 2</button><button class="chip" id="sssplit" aria-pressed="${!!s.split}">Side 1: Ch 1–10 · Side 2: Ch 11–20</button><button class="chip" id="ssexall" aria-pressed="${nEx===UNITS.length}">Worked examples for every chapter</button></div>
+   <p class="small" style="margin-bottom:4px;margin-top:8px">Chapters on the sheet (tap to hide or show):</p>
    <div class="ss-pick">${UNITS.map(u=>`<button class="chip" data-t="${u.id}" aria-pressed="${!s.off[u.id]}">Ch ${u.n}${s.ex&&s.ex[u.id]?' +ex':''}</button>`).join('')}</div>
    <div class="ss-my" style="margin-top:10px"><label class="small" for="ssmy"><b>Free notes</b> (printed at the end)</label><textarea id="ssmy" placeholder="Things you keep forgetting, shortcuts, your own examples...">${esc(s.my||'')}</textarea></div>
    <details class="more" style="margin-top:10px"><summary>Tips for a cheat sheet that earns marks</summary><ul class="small" style="font-size:13.5px;color:var(--ink);line-height:1.55">
@@ -2756,8 +2843,14 @@ function renderSheet(){
     <li>Practise with it open (the <b>My sheet</b> button in Practice and Mock finals) so you know where everything is. On exam day you have about 90 seconds a question.</li>
     <li>Writing it by hand helps you remember it. The printed version here works as a checklist for that.</li></ul></details>
    <p class="small">Printing: Letter, 100% scale, two-sided. Check the print preview. Edits and blocks are saved to your account.</p></div>
-   <div class="ss-wrap${sheetEdit?' editing':''}"><div class="ss ${s.layout==='read'?'read':''}">${sheetBody(false)}</div></div>`;
+   <div class="ss-wrap${sheetEdit?' editing':''}">${sheetHTML()}</div>`;
+  mountFigs(pane);
   $('#ssauto').onclick=()=>{const r=autoSheet();renderSheet();};
+  $('#sspre').onclick=()=>{presetSheet();renderSheet();};
+  $$('[data-xt]',pane).forEach(b=>b.onclick=()=>{s.xtra=s.xtra||{};const k=b.dataset.xt;if(s.xtra[k])delete s.xtra[k];else s.xtra[k]=1;save();renderSheet();});
+  $$('[data-xoff]',pane).forEach(b=>b.onclick=()=>{delete s.xtra[b.dataset.xoff];save();renderSheet();});
+  $('#sssplit').onclick=()=>{s.split=s.split?0:1;save();renderSheet();};
+  $('#ssexall').onclick=()=>{if(nEx===UNITS.length)s.ex={};else{s.ex={};UNITS.forEach(u=>s.ex[u.id]=1);}save();renderSheet();};
   $('#ssedit').onclick=()=>{sheetEdit=!sheetEdit;renderSheet();};
   $('#ssnew').onclick=()=>{s.custom.push({id:Date.now().toString(36),h:'My block',html:''});sheetEdit=true;save();renderSheet();const last=$$('.ss .blk',pane).filter(b=>b.dataset.k&&b.dataset.k[0]==='x').pop();if(last){last.scrollIntoView({block:'center'});startEdit(last.dataset.k);}};
   $$('[data-lay]',pane).forEach(b=>b.onclick=()=>{s.layout=b.dataset.lay;save();renderSheet();});
@@ -2769,7 +2862,7 @@ function renderSheet(){
   $$('[data-up]',pane).forEach(b=>b.onclick=()=>move(b.dataset.up,-1));$$('[data-dn]',pane).forEach(b=>b.onclick=()=>move(b.dataset.dn,1));
   const startEdit=k=>{const blk=$(`.ss .blk[data-k="${k}"]`,pane);if(!blk)return;const body=$('.bb',blk),h4=$('h4',blk);body.contentEditable='true';body.focus();
     const isC=k[0]==='x';if(isC){const t=h4.firstChild;const span=document.createElement('span');span.contentEditable='true';span.textContent=t.textContent;span.className='ssh';h4.replaceChild(span,t);}
-    const fin=()=>{const html=cleanHTML(body.innerHTML);if(isC){const c=s.custom.find(c=>'x'+c.id===k);c.html=html;const hs=$('.ssh',h4);if(hs)c.h=hs.textContent.trim()||'My block';}else{const orig=(SHEET.find(b=>b.t===k)||{}).html;if(html===orig)delete s.ed[k];else s.ed[k]=html;}save();};
+    const fin=()=>{const html=cleanHTML(body.innerHTML);if(isC){const c=s.custom.find(c=>'x'+c.id===k);c.html=html;const hs=$('.ssh',h4);if(hs)c.h=hs.textContent.trim()||'My block';}else{const orig=k.startsWith('p:')?(SHEETP.find(b=>'p:'+b.k===k)||{}).html:(SHEET.find(b=>b.t===k)||{}).html;if(html===orig)delete s.ed[k];else s.ed[k]=html;}save();};
     body.addEventListener('blur',()=>{fin();},{once:false});const hs=$('.ssh',h4);if(hs)hs.addEventListener('blur',fin);
     if(!isC&&!$('.ssreset',blk)){const r=document.createElement('button');r.className='btn ssreset';r.textContent='Undo my edits to this block';r.onclick=()=>{delete s.ed[k];save();renderSheet();};blk.appendChild(r);}};
   $$('[data-ed]',pane).forEach(b=>b.onclick=()=>startEdit(b.dataset.ed));

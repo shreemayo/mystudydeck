@@ -405,52 +405,81 @@ function renderCards(){
 const SHK=s=>s.t;                       // a chapter block's key
 const sheetState=()=>{const s=S.sheet=S.sheet||{};s.off=s.off||{};s.ed=s.ed||{};s.custom=s.custom||[];s.adds=s.adds||[];s.order=s.order||[];s.layout=s.layout||'dense';return s;};
 const cleanHTML=h=>String(h).replace(/<\s*(script|style|iframe|object|embed)[\s\S]*?<\/\s*\1\s*>/gi,'').replace(/\son\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi,'').replace(/javascript:/gi,'');
+const SNUM=t=>+String(t).slice(1);
 function sheetBlocks(){
-  const s=sheetState();const base=SHEET.map(b=>({key:SHK(b),t:b.t,h:'Ch '+UNIT(b.t).n+' · '+b.h,html:s.ed[SHK(b)]!=null?s.ed[SHK(b)]:b.html,orig:b.html,x:(SHEETX.find(x=>x.t===b.t)||{}).html}));
-  const cus=s.custom.map(c=>({key:'x'+c.id,t:null,h:c.h,html:c.html,custom:1}));
-  let all=[...base,...cus];
+  const s=sheetState();const xt=s.xtra||{};
+  const chap=b=>({key:SHK(b),t:b.t,side:SNUM(b.t)<=10?1:2,h:'Ch '+UNIT(b.t).n+' · '+b.h,html:s.ed[SHK(b)]!=null?s.ed[SHK(b)]:b.html,orig:b.html,x:(SHEETX.find(x=>x.t===b.t)||{}).html});
+  const ext=k=>{const e=SHEETP.find(x=>x.k===k);return e&&xt[k]?[{key:'p:'+k,t:null,side:e.side,h:e.h,html:s.ed['p:'+k]!=null?s.ed['p:'+k]:e.html,extra:1}]:[];};
+  const c1=SHEET.filter(b=>SNUM(b.t)<=10).map(chap),c2=SHEET.filter(b=>SNUM(b.t)>10).map(chap);
+  const cus=s.custom.map(c=>({key:'x'+c.id,t:null,side:2,h:c.h,html:c.html,custom:1}));
+  let all=[...ext('formulas'),...c1,...ext('graphs'),...ext('rules'),...c2,...cus,...ext('traps'),...ext('graphs2')];
   if(s.order.length){const pos=k=>{const i=s.order.indexOf(k);return i<0?1e6+all.findIndex(b=>b.key===k):i;};all.sort((a,b)=>pos(a.key)-pos(b.key));}
   return all;
 }
-function sheetBody(forPanel){
-  const s=sheetState();const bl=sheetBlocks().filter(b=>!(b.t&&s.off[b.t]));
+const figsIn=h=>String(h).replace(/<div data-fig="(\w+)"(?: data-cap="([^"]*)")?><\/div>/g,(m,f)=>{const F=FIGS[f];if(!F)return '';return drawFig(Object.assign({},F,{cap:''}));});
+function sheetBody(forPanel,side){
+  const s=sheetState();let bl=sheetBlocks().filter(b=>!(b.t&&s.off[b.t]));
+  if(side)bl=bl.filter(b=>b.side===side);
   const withX=b=>b.t&&s.ex&&s.ex[b.t]&&b.x?'<div class="ssx">'+b.x+'</div>':'';
-  let h=bl.map(b=>`<div class="blk" data-k="${b.key}"><h4>${esc(b.h)}${forPanel?'':`<span class="ssc"><button data-up="${b.key}" title="Move up" aria-label="Move up">↑</button><button data-dn="${b.key}" title="Move down" aria-label="Move down">↓</button><button data-ed="${b.key}" title="Edit" aria-label="Edit">✎</button>${b.custom?`<button data-del="${b.key}" title="Delete" aria-label="Delete">✕</button>`:`<button data-hide="${b.t}" title="Hide this chapter" aria-label="Hide">✕</button>`}</span>`}</h4><div class="bb">${b.html}</div>${withX(b)}</div>`).join('');
-  if(s.adds.length)h+=`<div class="blk" data-k="adds"><h4>Added while practising</h4><ul class="ssadds">${s.adds.map((a,i)=>`<li>${a.t?'<b>Ch '+UNIT(a.t).n+':</b> ':''}${esc(a.txt)}${forPanel?'':` <button class="ssrm" data-rm="${i}" aria-label="Remove">✕</button>`}</li>`).join('')}</ul></div>`;
-  if(s.my)h+=`<div class="blk" data-k="my"><h4>My notes</h4><p>${esc(s.my).replace(/\n/g,'<br>')}</p></div>`;
+  const ctl=b=>forPanel?'':`<span class="ssc"><button data-up="${b.key}" title="Move up" aria-label="Move up">↑</button><button data-dn="${b.key}" title="Move down" aria-label="Move down">↓</button><button data-ed="${b.key}" title="Edit" aria-label="Edit">✎</button>${b.custom?`<button data-del="${b.key}" title="Delete" aria-label="Delete">✕</button>`:b.extra?`<button data-xoff="${b.key.slice(2)}" title="Remove" aria-label="Remove">✕</button>`:`<button data-hide="${b.t}" title="Hide this chapter" aria-label="Hide">✕</button>`}</span>`;
+  let h=bl.map(b=>`<div class="blk${b.extra?' ext':''}" data-k="${b.key}"><h4>${esc(b.h)}${ctl(b)}</h4><div class="bb">${figsIn(b.html)}</div>${withX(b)}</div>`).join('');
+  if(!side||side===2){
+    if(s.adds.length)h+=`<div class="blk" data-k="adds"><h4>Added while practising</h4><ul class="ssadds">${s.adds.map((a,i)=>`<li>${a.t?'<b>Ch '+UNIT(a.t).n+':</b> ':''}${esc(a.txt)}${forPanel?'':` <button class="ssrm" data-rm="${i}" aria-label="Remove">✕</button>`}</li>`).join('')}</ul></div>`;
+    if(s.my)h+=`<div class="blk" data-k="my"><h4>My notes</h4><p>${esc(s.my).replace(/\n/g,'<br>')}</p></div>`;
+  }
   return h;
 }
-// rough fill estimate: blocks laid out in one column at the printed column width, compared with 3 columns × 2 pages
-function sheetFill(){
-  const s=sheetState();const probe=document.createElement('div');probe.className='ss ss-probe '+(s.layout==='read'?'read':'');probe.innerHTML=sheetBody(true);
-  const colW=s.layout==='read'?373:245;probe.style.cssText='position:absolute;left:-9999px;top:0;column-count:1;width:'+colW+'px;font-size:'+(s.layout==='read'?'11px':'10px');document.body.appendChild(probe);
-  const hgt=probe.scrollHeight;probe.remove();const cap=(s.layout==='read'?2:3)*2*990;return Math.round(100*hgt/cap);
+function sheetHTML(){
+  const s=sheetState();const cls='ss '+(s.layout==='read'?'read':'');
+  if(!s.split)return `<div class="${cls}">${sheetBody(false)}</div>`;
+  return `<div class="sslab">Side 1 · Chapters 1–10</div><div class="${cls} side1">${sheetBody(false,1)}</div><div class="sslab">Side 2 · Chapters 11–20</div><div class="${cls} side2">${sheetBody(false,2)}</div>`;
 }
+// fill estimate: lay the blocks out in one column at the printed column width and compare with the columns available.
+// With the side split, each side is measured against one page; otherwise everything against two pages.
+function sheetFill(side){
+  // lay the blocks out exactly as printed (Letter, 0.3in margins: 758 × 998 px per page) and see where the last line lands
+  const s=sheetState();const rd=s.layout==='read';const n=rd?2:3,gap=12,W=758,H=998;const colW=(W-gap*(n-1))/n;
+  const probe=document.createElement('div');probe.className='ss ss-probe pd '+(rd?'read':'');
+  probe.innerHTML=sheetBody(true,side)+'<div class="ss-end" style="height:1px"></div>';mountFigs(probe);
+  probe.style.cssText=`position:absolute;left:-99999px;top:0;width:${W}px;height:${H}px;column-count:${n};column-gap:${gap}px;column-fill:auto;font-size:${rd?11:10}px;overflow:visible`;
+  document.body.appendChild(probe);const e=probe.querySelector('.ss-end');const pr=probe.getBoundingClientRect(),er=e.getBoundingClientRect();
+  const col=Math.round((er.left-pr.left)/(colW+gap));const frac=(col+Math.min(1,(er.top-pr.top)/H))/n;probe.remove();
+  return Math.round(100*frac/(side?1:2));
+}
+const fillNow=()=>{const s=sheetState();return s.split?[sheetFill(1),sheetFill(2)]:[sheetFill()];};
 function addToSheet(t,txt){const s=sheetState();txt=String(txt).trim();if(!txt)return false;if(s.adds.some(a=>a.txt===txt))return false;s.adds.push({t,txt:txt.slice(0,300)});save();return true;}
+// drop worked examples (from the listed order) until every side fits
+function fitSheet(dropOrder){const s=sheetState();let f=fillNow();let i=0;while(f.some(x=>x>100)&&i<dropOrder.length){const t=dropOrder[i++];if(!s.ex[t])continue;const side=SNUM(t)<=10?0:1;if(s.split&&f[side]<=100)continue;delete s.ex[t];f=fillNow();}return f;}
+function presetSheet(){
+  const s=sheetState();s.off={};s.order=[];s.ex={};UNITS.forEach(u=>s.ex[u.id]=1);s.xtra={formulas:1,graphs:1,traps:1,rules:1,graphs2:1};s.split=1;s.layout='dense';s.made=Date.now();s.kind='preset';
+  // keep examples for the calculation-heavy chapters longest
+  const keep=['c5','c6','c1','c7','c8','c14','c20','c9','c11','c15','c13','c16','c19','c4','c2','c3','c10','c12','c18','c17'];
+  fitSheet(keep.slice().reverse());save();
+}
 function autoSheet(){
-  const s=sheetState();const R=readiness();s.off={};s.ex={};s.order=[];
-  // weakest and untried chapters first, with their worked examples; strong chapters keep the short block
+  const s=sheetState();const R=readiness();s.off={};s.ex={};s.order=[];s.xtra={formulas:1,graphs:1,traps:1};s.split=1;s.layout=s.layout||'dense';s.kind='auto';
   const per=R.per.map(x=>({t:x.u.id,acc:x.acc,tried:x.tried}));
   per.forEach(x=>{if(x.acc==null||x.acc<0.75||x.tried<4)s.ex[x.t]=1;});
   const weak=per.filter(x=>s.ex[x.t]).sort((a,b)=>(a.acc==null?-1:a.acc)-(b.acc==null?-1:b.acc)).map(x=>x.t);
-  const rest=per.filter(x=>!s.ex[x.t]).map(x=>x.t);
-  s.order=[...UNITS.map(u=>u.id)];s.made=Date.now();
-  // trim examples if it overflows two sides
-  let f=sheetFill();const drop=[...rest.reverse(),...weak.slice().reverse()];
-  while(f>100&&Object.keys(s.ex).length){const t=Object.keys(s.ex).sort((a,b)=>weak.indexOf(b)-weak.indexOf(a))[0];delete s.ex[t];f=sheetFill();}
+  s.made=Date.now();
+  let f=fitSheet(weak.slice().reverse());
+  if(f.some(x=>x>100)){delete s.xtra.graphs;f=fillNow();}
   save();return {weak,f};
 }
 let sheetEdit=false;
 function renderSheet(){
-  const pane=$('#pane-sheet');const s=sheetState();const fill=sheetFill();const nEx=Object.keys(s.ex||{}).length;
+  const pane=$('#pane-sheet');const s=sheetState();if(s.xtra===undefined)presetSheet();const fl=fillNow();const fill=Math.max(...fl);const nEx=Object.keys(s.ex||{}).length;const xt=s.xtra||{};
   pane.innerHTML=`<div class="card"><h2 style="margin-top:0">Your cheat sheet</h2><p class="lede">You're allowed one 8.5 × 11 sheet, both sides, typed or handwritten, and printed graphs are fine (confirmed by the instructor on the course forum). No formulas are given on the exam, so they all have to be here. On an all multiple-choice exam it's worth real marks: formulas, shifter lists and traps you can check in seconds.</p>
    <div class="grid2" style="margin-top:6px">
-    <div class="tile" style="cursor:default"><b>Make it for me</b><span class="small">Builds a sheet from your progress: every chapter's formulas and rules, plus worked examples for the chapters you're weakest on (or haven't tried yet).</span><div class="row-btns"><button class="btn primary" id="ssauto">${s.made?'Rebuild from my progress':'Make my sheet'}</button></div></div>
+    <div class="tile" style="cursor:default"><b>Ready-made exam sheet</b><span class="small">Both sides filled and ready to print: Side 1 has the formula box, Chapters 1–10 with worked examples and a graph pack; Side 2 has every Rational Rule, Chapters 11–20, a list of multiple-choice traps and a second graph pack.</span><div class="row-btns"><button class="btn primary" id="sspre">${s.kind==='preset'?'Reset to the ready-made sheet':'Use the ready-made sheet'}</button></div></div>
+    <div class="tile" style="cursor:default"><b>Make it for me</b><span class="small">Tailored to your progress: every chapter's rules, plus worked examples only for the chapters you're weakest on (or haven't tried yet), leaving room for your own notes.</span><div class="row-btns"><button class="btn" id="ssauto">${s.kind==='auto'?'Rebuild from my progress':'Make my sheet'}</button></div></div>
     <div class="tile" style="cursor:default"><b>Build your own</b><span class="small">Edit any block, reorder, hide chapters, add your own blocks, and add rules straight from questions you miss (the <b>+ Add to my sheet</b> button under every explanation).</span><div class="row-btns"><button class="btn" id="ssedit" aria-pressed="${sheetEdit}">${sheetEdit?'Done editing':'Edit the sheet'}</button><button class="btn" id="ssnew">+ New block</button></div></div>
    </div>
    <div class="row-btns" style="margin-top:12px;justify-content:space-between"><div class="row-btns"><span class="small">Layout:</span><button class="btn" data-lay="dense" aria-pressed="${s.layout==='dense'}">Dense (3 columns)</button><button class="btn" data-lay="read" aria-pressed="${s.layout==='read'}">Easier to read (2 columns)</button></div><button class="btn primary" id="ssprint">Print or save as PDF</button></div>
-   <div style="margin-top:10px"><div class="row-btns" style="justify-content:space-between"><span class="small"><b>About ${fill}% of your two sides</b> ${fill>100?'· too long: hide a chapter, switch to Dense, or trim a block':fill>90?'· nearly full':'· room to add your own notes'}${nEx?' · worked examples on for '+nEx+' chapter'+(nEx>1?'s':''):''}</span></div><div class="meter ${fill>100?'b':fill>85?'w':'g'}"><i style="width:${Math.min(100,fill)}%"></i></div></div>
-   <p class="small" style="margin-bottom:4px">Chapters on the sheet (tap to hide or show):</p>
+   <div style="margin-top:10px"><div class="row-btns" style="justify-content:space-between"><span class="small"><b>${s.split?'Side 1 about '+fl[0]+'% full · Side 2 about '+fl[1]+'% full':'About '+fill+'% of your two sides'}</b> ${fill>100?'· too long: hide a chapter, turn off worked examples, switch to Dense, or trim a block':fill>90?'· nearly full':'· room to add your own notes'}${nEx?' · worked examples on for '+nEx+' chapter'+(nEx>1?'s':''):''}</span></div><div class="meter ${fill>100?'b':fill>85?'w':'g'}"><i style="width:${Math.min(100,fill)}%"></i></div></div>
+   <p class="small" style="margin-bottom:4px">Extras:</p>
+   <div class="ss-pick"><button class="chip" data-xt="formulas" aria-pressed="${!!xt.formulas}">Formula box</button><button class="chip" data-xt="graphs" aria-pressed="${!!xt.graphs}">Graph pack</button><button class="chip" data-xt="traps" aria-pressed="${!!xt.traps}">MC traps</button><button class="chip" data-xt="rules" aria-pressed="${!!xt.rules}">Every Rational Rule</button><button class="chip" data-xt="graphs2" aria-pressed="${!!xt.graphs2}">Graph pack 2</button><button class="chip" id="sssplit" aria-pressed="${!!s.split}">Side 1: Ch 1–10 · Side 2: Ch 11–20</button><button class="chip" id="ssexall" aria-pressed="${nEx===UNITS.length}">Worked examples for every chapter</button></div>
+   <p class="small" style="margin-bottom:4px;margin-top:8px">Chapters on the sheet (tap to hide or show):</p>
    <div class="ss-pick">${UNITS.map(u=>`<button class="chip" data-t="${u.id}" aria-pressed="${!s.off[u.id]}">Ch ${u.n}${s.ex&&s.ex[u.id]?' +ex':''}</button>`).join('')}</div>
    <div class="ss-my" style="margin-top:10px"><label class="small" for="ssmy"><b>Free notes</b> (printed at the end)</label><textarea id="ssmy" placeholder="Things you keep forgetting, shortcuts, your own examples...">${esc(s.my||'')}</textarea></div>
    <details class="more" style="margin-top:10px"><summary>Tips for a cheat sheet that earns marks</summary><ul class="small" style="font-size:13.5px;color:var(--ink);line-height:1.55">
@@ -460,8 +489,14 @@ function renderSheet(){
     <li>Practise with it open (the <b>My sheet</b> button in Practice and Mock finals) so you know where everything is. On exam day you have about 90 seconds a question.</li>
     <li>Writing it by hand helps you remember it. The printed version here works as a checklist for that.</li></ul></details>
    <p class="small">Printing: Letter, 100% scale, two-sided. Check the print preview. Edits and blocks are saved to your account.</p></div>
-   <div class="ss-wrap${sheetEdit?' editing':''}"><div class="ss ${s.layout==='read'?'read':''}">${sheetBody(false)}</div></div>`;
+   <div class="ss-wrap${sheetEdit?' editing':''}">${sheetHTML()}</div>`;
+  mountFigs(pane);
   $('#ssauto').onclick=()=>{const r=autoSheet();renderSheet();};
+  $('#sspre').onclick=()=>{presetSheet();renderSheet();};
+  $$('[data-xt]',pane).forEach(b=>b.onclick=()=>{s.xtra=s.xtra||{};const k=b.dataset.xt;if(s.xtra[k])delete s.xtra[k];else s.xtra[k]=1;save();renderSheet();});
+  $$('[data-xoff]',pane).forEach(b=>b.onclick=()=>{delete s.xtra[b.dataset.xoff];save();renderSheet();});
+  $('#sssplit').onclick=()=>{s.split=s.split?0:1;save();renderSheet();};
+  $('#ssexall').onclick=()=>{if(nEx===UNITS.length)s.ex={};else{s.ex={};UNITS.forEach(u=>s.ex[u.id]=1);}save();renderSheet();};
   $('#ssedit').onclick=()=>{sheetEdit=!sheetEdit;renderSheet();};
   $('#ssnew').onclick=()=>{s.custom.push({id:Date.now().toString(36),h:'My block',html:''});sheetEdit=true;save();renderSheet();const last=$$('.ss .blk',pane).filter(b=>b.dataset.k&&b.dataset.k[0]==='x').pop();if(last){last.scrollIntoView({block:'center'});startEdit(last.dataset.k);}};
   $$('[data-lay]',pane).forEach(b=>b.onclick=()=>{s.layout=b.dataset.lay;save();renderSheet();});
@@ -473,7 +508,7 @@ function renderSheet(){
   $$('[data-up]',pane).forEach(b=>b.onclick=()=>move(b.dataset.up,-1));$$('[data-dn]',pane).forEach(b=>b.onclick=()=>move(b.dataset.dn,1));
   const startEdit=k=>{const blk=$(`.ss .blk[data-k="${k}"]`,pane);if(!blk)return;const body=$('.bb',blk),h4=$('h4',blk);body.contentEditable='true';body.focus();
     const isC=k[0]==='x';if(isC){const t=h4.firstChild;const span=document.createElement('span');span.contentEditable='true';span.textContent=t.textContent;span.className='ssh';h4.replaceChild(span,t);}
-    const fin=()=>{const html=cleanHTML(body.innerHTML);if(isC){const c=s.custom.find(c=>'x'+c.id===k);c.html=html;const hs=$('.ssh',h4);if(hs)c.h=hs.textContent.trim()||'My block';}else{const orig=(SHEET.find(b=>b.t===k)||{}).html;if(html===orig)delete s.ed[k];else s.ed[k]=html;}save();};
+    const fin=()=>{const html=cleanHTML(body.innerHTML);if(isC){const c=s.custom.find(c=>'x'+c.id===k);c.html=html;const hs=$('.ssh',h4);if(hs)c.h=hs.textContent.trim()||'My block';}else{const orig=k.startsWith('p:')?(SHEETP.find(b=>'p:'+b.k===k)||{}).html:(SHEET.find(b=>b.t===k)||{}).html;if(html===orig)delete s.ed[k];else s.ed[k]=html;}save();};
     body.addEventListener('blur',()=>{fin();},{once:false});const hs=$('.ssh',h4);if(hs)hs.addEventListener('blur',fin);
     if(!isC&&!$('.ssreset',blk)){const r=document.createElement('button');r.className='btn ssreset';r.textContent='Undo my edits to this block';r.onclick=()=>{delete s.ed[k];save();renderSheet();};blk.appendChild(r);}};
   $$('[data-ed]',pane).forEach(b=>b.onclick=()=>startEdit(b.dataset.ed));

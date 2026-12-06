@@ -15,10 +15,10 @@ for f in DATA:
     if '</script' in t.lower(): problems.append(f + ': contains </script')
 if problems:
     print('\n'.join(problems)); sys.exit(1)
-prelude = 'const R=String.raw;\nconst UNITS=[];const BANK=[];const B=o=>BANK.push(o);const CARDS=[];const C=(t,f,b)=>CARDS.push({t,f,b});const DRILLS=[];const D=o=>DRILLS.push(o);const FIGS={};const SHEET=[];const SHEETX=[];\n'
+prelude = 'const R=String.raw;\nconst UNITS=[];const BANK=[];const B=o=>BANK.push(o);const CARDS=[];const C=(t,f,b)=>CARDS.push({t,f,b});const DRILLS=[];const D=o=>DRILLS.push(o);const FIGS={};const SHEET=[];const SHEETX=[];const SHEETP=[];\n'
 data = prelude + '\n'.join('/* ---- ' + f + ' ---- */\n' + read(f) for f in DATA)
 app = data + '\n' + read('engine.js')
-(dist / 'data.cjs').write_text(data + '\nmodule.exports={UNITS,BANK,CARDS,DRILLS,FIGS,SHEET,SHEETX};\n')
+(dist / 'data.cjs').write_text(data + '\nmodule.exports={UNITS,BANK,CARDS,DRILLS,FIGS,SHEET,SHEETX,SHEETP};\n')
 (dist / 'app.js').write_text(app)
 shell = read('shell.html').replace('/*CSS*/', read('style_base.css') + '\n' + read('style_more.css'))
 site = shell.replace('<!--GATE-->', '<script>document.documentElement.classList.add("gate")</script>') \

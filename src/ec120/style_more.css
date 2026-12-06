@@ -189,3 +189,12 @@ details.more summary{cursor:pointer;font-weight:600}
 @media (min-width:1100px){html.sp-open .wrap{margin-right:430px;margin-left:auto}}
 @media print{#sheetPanel{display:none!important}.ssc,.ssrm,.ssreset{display:none!important}.ss.read{column-count:2;font-size:11px}}
 .ss .bb:empty:before{content:"Type here";color:#999}
+/* two-sided sheet */
+.sslab{font:600 12px/1.2 var(--sans,system-ui);color:var(--muted);margin:14px 0 6px;letter-spacing:.02em;text-transform:uppercase}
+.ss.side2{margin-top:4px}
+.ss .gpk{display:grid;grid-template-columns:1fr 1fr;gap:3px 6px}
+.ss .gpk svg{width:100%;height:auto;display:block}
+.ss .gpk small{display:block;font-size:8.5px;line-height:1.15;color:#444;margin-top:-2px}
+.ss .ext h4{background:#efe6fb}
+@media print{.sslab{display:none}.ss.side2{break-before:page;page-break-before:always;margin-top:0}.ss .gpk small{font-size:8px}}
+.ss-probe.pd h4{font-size:11px}.ss-probe.pd table{font-size:9.5px}.ss-probe.pd.read{font-size:11px}
