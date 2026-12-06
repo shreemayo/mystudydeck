@@ -310,17 +310,18 @@ const MOCKS=[
  {k:'B',name:'Mock Final B',n:4,mins:120,blurb:'80 different questions in the same format.'},
  {k:'C',name:'Mock Final C',n:4,mins:120,blurb:'80 more. A, B and C barely overlap.'},
  {k:'H',name:'Half final',n:2,mins:60,blurb:'40 questions, 2 per chapter, 60 minutes: the midterm\'s pace across the whole course.'},
+ {k:'W',name:'Recent-weighted final',n:3,mins:120,wt:u=>u.n<14?3:(u.n===14?5:6),blurb:'80 questions, 2 hours, with Ch 14 to 20 doubled (5 to 6 each) and 3 from every earlier chapter. The Dec 8 review covers Ch 14–20, and recent material carries more weight.'},
  {k:'P',name:'Since the midterm',n:4,mins:72,parts:[3,4,5],blurb:'48 questions from Ch 9 to 20 only, 72 minutes. For the chapters the midterm never tested.'},
  {k:'N',name:'Fresh mock',n:4,mins:120,blurb:'80 questions picked from ones you haven\'t seen in a mock yet. New each time.'}
 ];
 function buildMock(M){
   const units=UNITS.filter(u=>!M.parts||M.parts.includes(u.part));const ids=[];
-  units.forEach(u=>{const ord=shuffle(ubank(u.id),seeded('ec120|'+u.id));let pick;
+  units.forEach(u=>{const ord=shuffle(ubank(u.id),seeded('ec120|'+u.id));let pick;const NN=M.wt?M.wt(u):M.n;
     if(M.k==='A')pick=ord.slice(0,4);else if(M.k==='B')pick=ord.slice(4,8);else if(M.k==='C')pick=ord.slice(8,12);
-    else{const inM=new Set((S.mocks||[]).flatMap(m=>m.ids));const pool=shuffle(ord);pick=[...pool.filter(b=>!inM.has(b.id)),...pool.filter(b=>inM.has(b.id))].slice(0,M.n);}
-    if(pick.length<M.n)pick=pick.concat(ord.filter(b=>!pick.includes(b)).slice(0,M.n-pick.length));
+    else{const inM=new Set((S.mocks||[]).flatMap(m=>m.ids));const pool=shuffle(ord);pick=[...pool.filter(b=>!inM.has(b.id)),...pool.filter(b=>inM.has(b.id))].slice(0,NN);}
+    if(pick.length<NN)pick=pick.concat(ord.filter(b=>!pick.includes(b)).slice(0,NN-pick.length));
     ids.push(...pick.map(b=>b.id));});
-  return shuffle(ids,M.k==='N'||M.k==='H'||M.k==='P'?Math.random:seeded('mock'+M.k));
+  return shuffle(ids,M.k==='N'||M.k==='H'||M.k==='P'||M.k==='W'?Math.random:seeded('mock'+M.k));
 }
 let mockTimer=null,MI=0;
 function renderMock(){
@@ -328,7 +329,7 @@ function renderMock(){
   if(cur&&!cur.done)return mockRun();
   const hist=(S.mocks||[]).filter(m=>m.done).slice(-6).reverse();
   pane.innerHTML=`<div class="card"><h2 style="margin-top:0">Mock finals</h2><p class="lede">Written to match the real one: 80 multiple-choice questions, 2 hours, every chapter. Answers stay hidden until you submit, like the Scantron. The clock keeps running if you leave this tab, so you can come back to it.</p>
-   <p class="small">The real exam's split across chapters isn't published. These mocks give every chapter the same weight (4 questions each), which is a fair guess for a cumulative 80-question final.</p></div>
+   <p class="small">The real exam's split across chapters isn't published. Mocks A, B and C give every chapter the same weight (4 questions each). Lecture 22 says the Dec 8 review covers Ch 14–20, so the Recent-weighted mock doubles those chapters in case the final leans that way.</p></div>
    <div class="grid2">${MOCKS.map(M=>{const last=(S.mocks||[]).filter(m=>m.k===M.k&&m.done).slice(-1)[0];return `<button class="tile" data-mk="${M.k}"><b>${M.name}</b><span class="small">${M.blurb}</span>${last?`<span class="small">Last time: <b>${last.score}/${last.ids.length}</b> (${pct(last.score,last.ids.length)}%)</span>`:''}</button>`;}).join('')}</div>
    ${hist.length?`<div class="card"><h3 style="margin-top:0">Your mocks</h3><table class="brk">${hist.map(m=>`<tr><td>${esc((MOCKS.find(x=>x.k===m.k)||{}).name||'Mock')}</td><td>${new Date(m.end).toLocaleDateString(undefined,{month:'short',day:'numeric'})}</td><td class="n"><b>${m.score}/${m.ids.length}</b> · ${pct(m.score,m.ids.length)}%</td><td class="n"><button class="btn" data-rev="${m.end}">Review</button></td></tr>`).join('')}</table></div>`:''}`;
   $$('[data-mk]',pane).forEach(b=>b.onclick=()=>{const M=MOCKS.find(x=>x.k===b.dataset.mk);S.cur={k:M.k,ids:buildMock(M),ans:{},start:Date.now(),mins:M.mins,i:0};MI=0;save();renderMock();});
