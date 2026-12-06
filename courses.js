@@ -3,7 +3,7 @@
 window.SD_COURSES = [
   { id: "ec120", href: "/ec120", school: "Wilfrid Laurier University", short: "Laurier", code: "EC120", name: "Introduction to Microeconomics",
     exam: Date.UTC(2026, 11, 17, 13, 30, 0), examText: "Final Thu Dec 17 · 8:30 to 10:30 am",
-    inside: ["All 20 chapters from zero", "660+ exam-style questions", "21 number drills with new numbers every time", "80-question mock finals and a cheat sheet you build or auto-make"] },
+    inside: ["All 20 chapters from zero", "760+ exam-style questions", "21 number drills with new numbers every time", "80-question mock finals and a cheat sheet you build or auto-make"] },
   { id: "cs135", href: "/cs135", school: "University of Waterloo", short: "Waterloo", code: "CS 135", name: "Designing Functional Programs",
     exam: Date.UTC(2026, 10, 10, 0, 0, 0), examText: "Midterm Mon Nov 9 · 7:00 to 8:50 pm",
     inside: ["L01 to L12 from zero", "395 questions", "Code and tests checked by a built-in Racket", "3 mock exams, plus new ones built on demand"] },
